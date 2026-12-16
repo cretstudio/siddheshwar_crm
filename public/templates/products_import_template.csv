@@ -1,0 +1,2 @@
+name,sku,barcode,category,brand,costPrice,sellingPrice,currentStock,minStockLevel,description
+Sample Product,SKU001,1234567890123,Electronics,Test Brand,50.00,99.99,100,10,This is a sample product description

@@ -1,0 +1,378 @@
+@config "../tailwind.config.ts";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 221 39% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 39% 11%;
+    --primary: 224 71% 4%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 13% 91%;
+    --accent-foreground: 221 39% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 39% 11%;
+    --radius: 0.75rem;
+    --chart-1: 224 71% 4%;
+    --chart-2: 240 6% 38%;
+    --chart-3: 220 9% 72%;
+    --chart-4: 220 13% 91%;
+    --chart-5: 220 14% 96%;
+
+    --sidebar-background: 240 5% 96%;
+    --sidebar-foreground: 220 9% 46%;
+    --sidebar-primary: 224 71% 4%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 91%;
+    --sidebar-accent-foreground: 221 39% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221 39% 11%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  h1 {
+    @apply text-2xl font-semibold tracking-normal text-foreground;
+  }
+
+  h2,
+  h3 {
+    @apply tracking-normal text-foreground;
+  }
+}
+
+@layer components {
+  .dashboard-content {
+    @apply text-sm leading-5;
+  }
+
+  /* Dashboard pages use the full workspace width. Individual cards retain their
+     own padding, but page-level container/max-width utilities do not add gutters. */
+  .dashboard-content > :is(form, div):not(.text-center)[class*="mx-auto"],
+  .dashboard-content > :is(form, div).container,
+  .dashboard-content .container {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .dashboard-content h1,
+  .dashboard-content .text-3xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .dashboard-content .text-2xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  .dashboard-content .text-xl {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .dashboard-content .text-lg {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .dashboard-surface {
+    @apply bg-white;
+  }
+
+  .status-success,
+  .badge-active {
+    @apply border-green-600 bg-green-50 text-green-700;
+  }
+
+  .status-warning,
+  .badge-warning {
+    @apply border-orange-500 bg-orange-50 text-orange-600;
+  }
+
+  .status-error,
+  .badge-error {
+    @apply border-red-600 bg-red-50 text-red-700;
+  }
+
+  .table-container {
+    @apply overflow-hidden rounded-xl border border-border bg-white;
+  }
+
+  .chart-neutral :is(.recharts-bar-rectangle path, .recharts-rectangle) {
+    fill: #030712;
+  }
+
+  .chart-neutral :is(.recharts-line-curve, .recharts-curve) {
+    stroke: #030712;
+  }
+
+  .chart-neutral .recharts-cartesian-grid line {
+    stroke: #e5e7eb;
+    opacity: 0.65;
+  }
+}
+
+@layer utilities {
+  .bg-blue-600,
+  .bg-blue-500,
+  .hover\:bg-blue-700:hover,
+  .from-blue-600,
+  .to-indigo-600,
+  .hover\:from-blue-700:hover,
+  .hover\:to-indigo-700:hover {
+    background-color: #030712 !important;
+    --tw-gradient-from: #030712 !important;
+    --tw-gradient-to: #111827 !important;
+  }
+
+  .bg-blue-50,
+  .bg-blue-100,
+  .bg-indigo-50,
+  .bg-indigo-100,
+  .bg-purple-50,
+  .bg-purple-100 {
+    background-color: #f9fafb !important;
+  }
+
+  .text-blue-500,
+  .text-blue-600,
+  .text-blue-700,
+  .text-blue-800,
+  .text-indigo-500,
+  .text-indigo-600,
+  .text-purple-500,
+  .text-purple-600,
+  .text-purple-700,
+  .text-purple-800 {
+    color: #111827 !important;
+  }
+
+  .border-blue-200,
+  .border-blue-300,
+  .border-blue-500,
+  .border-indigo-200,
+  .border-purple-200,
+  .border-purple-300,
+  .hover\:border-blue-500:hover,
+  .hover\:border-purple-400:hover {
+    border-color: #e5e7eb !important;
+  }
+
+  .focus\:border-blue-500:focus,
+  .focus\:border-purple-500:focus {
+    border-color: #111827 !important;
+  }
+
+  .focus\:ring-blue-500:focus,
+  .focus\:ring-purple-500:focus {
+    --tw-ring-color: rgba(17, 24, 39, 0.08) !important;
+  }
+
+  .shadow-lg,
+  .shadow-xl,
+  .hover\:shadow-lg:hover,
+  .hover\:shadow-xl:hover {
+    --tw-shadow: none !important;
+    --tw-shadow-colored: none !important;
+    box-shadow: none !important;
+  }
+
+  .recharts-wrapper .recharts-bar-rectangle path,
+  .recharts-wrapper .recharts-rectangle {
+    fill: #030712 !important;
+  }
+
+  .recharts-wrapper .recharts-line-curve,
+  .recharts-wrapper .recharts-curve {
+    stroke: #030712 !important;
+  }
+
+  .recharts-wrapper .recharts-area-area {
+    fill: #f3f4f6 !important;
+  }
+
+  .recharts-wrapper .recharts-sector {
+    fill: #5b5b66 !important;
+  }
+
+  .recharts-wrapper .recharts-cartesian-grid line {
+    stroke: #e5e7eb !important;
+    opacity: 0.65;
+  }
+}
+
+/* Custom styles for POS interface */
+.pos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.cart-item {
+  transition: all 0.2s ease-in-out;
+}
+
+.cart-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Print styles for receipts */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .receipt {
+    width: 80mm;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Loading animations */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive table styles */
+.table-responsive {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .table-responsive table {
+    font-size: 0.875rem;
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    padding: 0.5rem;
+  }
+}
+
+/* Status indicators */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.status-indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

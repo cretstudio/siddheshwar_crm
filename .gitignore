@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.architecture-explorer/
+backend/
+*.log
+*.zip
+.DS_Store
+public/reports/
+.env
+.env.development.local
+txt.txt
+/tsconfig.tsbuildinfo
+/.tmp-chrome-*/
+/output/
