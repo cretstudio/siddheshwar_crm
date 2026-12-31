@@ -19,6 +19,7 @@ import { apiCall, useApi } from "@/hooks/use-api"
 import { apiFetchDeduped } from "@/lib/api-client"
 import { useToast } from "@/hooks/use-toast"
 import { API_ROUTES } from "@/lib/api-routes"
+import { BRAND_NAME } from "@/lib/brand"
 import { printBarcodeLabel } from "@/lib/barcode-print"
 import { getTransactionBeforeStock } from "@/lib/inventory-stock-change"
 import { getProductPotentialSalesValue, getVariantPotentialSalesValue } from "@/lib/inventory-value"
@@ -1165,7 +1166,7 @@ function createBarcodeLabelSvg(value: string, productName: string, productDetail
   const bars = bits.split("").map((bar, index) => bar === "1" ? `<rect x="${12 + index * barWidth}" y="52" width="${barWidth}" height="44" fill="#0f172a"/>` : "").join("")
   const labelName = escapeHtml(toTitleCase(productName).slice(0, 34))
   const labelDetails = escapeHtml(stripHtml(productDetails).replace(/\s+/g, " ").slice(0, 44))
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${labelWidth} 120" width="192" height="96" role="img" aria-label="Barcode label ${escapeHtml(value)}" style="display:block"><rect width="100%" height="100%" fill="white"/><text x="${labelWidth / 2}" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="9" font-weight="700" fill="#000000">Laxminarayan Pearls &amp; Co.</text><text x="${labelWidth / 2}" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#000000">${labelName}</text><text x="${labelWidth / 2}" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#000000">${labelDetails}</text>${bars}<text x="12" y="112" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#000000" letter-spacing="1">${escapeHtml(value)}</text><text x="228" y="112" text-anchor="end" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#000000">Price: ${escapeHtml(formatMoney(price))}</text></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${labelWidth} 120" width="192" height="96" role="img" aria-label="Barcode label ${escapeHtml(value)}" style="display:block"><rect width="100%" height="100%" fill="white"/><text x="${labelWidth / 2}" y="13" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="9" font-weight="700" fill="#000000">${BRAND_NAME}</text><text x="${labelWidth / 2}" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#000000">${labelName}</text><text x="${labelWidth / 2}" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#000000">${labelDetails}</text>${bars}<text x="12" y="112" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#000000" letter-spacing="1">${escapeHtml(value)}</text><text x="228" y="112" text-anchor="end" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#000000">Price: ${escapeHtml(formatMoney(price))}</text></svg>`
 }
 
 function encodeCode128B(value: string) {

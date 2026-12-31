@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "./brand.js"
+
 export type BankAccountUpiFields = {
   upi_Id?: string | null
   upiId?: string | null
@@ -14,7 +16,7 @@ export function shouldShowUpiPaymentQr(transactionId: string) {
 export function buildUpiPaymentUri({
   upiId,
   amount,
-  payeeName = "LN & Co.",
+  payeeName = BRAND_NAME,
 }: {
   upiId: string
   amount: number
@@ -26,7 +28,7 @@ export function buildUpiPaymentUri({
 
   const query = new URLSearchParams({
     pa: normalizedUpiId,
-    pn: String(payeeName || "LN & Co.").trim() || "LN & Co.",
+    pn: String(payeeName || BRAND_NAME).trim() || BRAND_NAME,
     am: normalizedAmount.toFixed(2),
     cu: "INR",
   })

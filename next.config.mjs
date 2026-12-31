@@ -1,12 +1,13 @@
 const backendUrl = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL
 
-if (!backendUrl || !/^https?:\/\//.test(backendUrl)) {
+if (
+  process.env.NODE_ENV === 'production' &&
+  (!backendUrl || !/^https?:\/\//.test(backendUrl))
+) {
   throw new Error(
-    'BACKEND_URL must be set to an absolute http(s) URL before running next build.',
+    'BACKEND_URL must be set to an absolute http(s) URL before a production build or start.',
   )
 }
-
-const normalizedBackendUrl = backendUrl.replace(/\/$/, '')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

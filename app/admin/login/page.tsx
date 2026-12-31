@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useAuth } from "@/hooks/use-auth"
 import { useToast } from "@/hooks/use-toast"
+import { BRAND_NAME } from "@/lib/brand"
 
 const mobilePattern = /^\d{10}$/
 
@@ -83,7 +84,7 @@ export default function AdminLoginPage() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <ShieldCheck className="h-8 w-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-bold">LN & Co. Admin</CardTitle>
+          <CardTitle className="text-2xl font-bold">{BRAND_NAME} Admin</CardTitle>
           <CardDescription>Welcome Back. Enter your authorized mobile number to receive an OTP.</CardDescription>
         </CardHeader>
         <CardContent>

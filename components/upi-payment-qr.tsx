@@ -5,6 +5,7 @@ import Image from "next/image"
 import QRCode from "qrcode"
 
 import { buildUpiPaymentUri } from "@/lib/upi-payment"
+import { BRAND_NAME } from "@/lib/brand"
 
 const amountFormatter = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -12,7 +13,7 @@ const amountFormatter = new Intl.NumberFormat("en-IN", {
   minimumFractionDigits: 2,
 })
 
-export function UpiPaymentQr({ upiId, amount, payeeName = "LN & Co." }: { upiId: string; amount: number; payeeName?: string }) {
+export function UpiPaymentQr({ upiId, amount, payeeName = BRAND_NAME }: { upiId: string; amount: number; payeeName?: string }) {
   const [qrCode, setQrCode] = useState("")
   const [error, setError] = useState(false)
   const paymentUri = useMemo(() => buildUpiPaymentUri({ upiId, amount, payeeName }), [amount, payeeName, upiId])

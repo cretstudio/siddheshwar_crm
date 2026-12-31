@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "./brand.js"
+
 /**
  * CODE128-B label rendering for the 2in x 1in barcode stickers used by the
  * Barcode Printing page. Labels are emitted as standalone SVG markup so the
@@ -41,7 +43,7 @@ export type BarcodeLabelContent = {
 }
 
 /** Store name printed at the top of every sticker, as on the existing label. */
-const STORE_NAME = "Laxminarayan Pearls & Co."
+const STORE_NAME = BRAND_NAME
 
 const CODE128_PATTERNS = [
   "11011001100", "11001101100", "11001100110", "10010011000", "10010001100", "10001001100", "10011001000", "10011000100", "10001100100", "11001001000",

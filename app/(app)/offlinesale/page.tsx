@@ -54,6 +54,7 @@ import { UpiPaymentQr } from "@/components/upi-payment-qr"
 import { LeadSourcePicker } from "@/components/lead-source-picker"
 import { apiFetch, apiFetchDeduped } from "@/lib/api-client"
 import { API_ROUTES } from "@/lib/api-routes"
+import { BRAND_NAME } from "@/lib/brand"
 import { formatAdminPhone } from "@/lib/admin-phone-display"
 import { buildLeadSourceCreateFields, type LeadSourceOption } from "@/lib/lead-source"
 import { persistOfflineSale } from "@/lib/offline-sale-storage"
@@ -1373,7 +1374,7 @@ function SplitPaymentDialog(props: SplitPaymentProps & { total: number; children
               </Field>
             ) : <div aria-hidden="true" className="hidden sm:block" />}
             {method !== "CASH" && methodAmount > 0 ? <Field label={`${option.label} Transaction ID *`}><Input id={`split-${method}-reference`} value={references[method]} onChange={(event) => setReferences((current) => ({ ...current, [method]: event.target.value }))} placeholder="Enter transaction ID" className="h-12 rounded-lg border-slate-200" /></Field> : <div aria-hidden="true" className="hidden sm:block" />}
-            {method === "UPI" && parsed.upi > 0 && selectedUpiAccount && selectedUpiId && <div className="sm:col-span-4"><UpiPaymentQr upiId={selectedUpiId} amount={parsed.upi} payeeName={selectedUpiAccount.name || selectedUpiAccount.bankName || "LN & Co."} /></div>}
+            {method === "UPI" && parsed.upi > 0 && selectedUpiAccount && selectedUpiId && <div className="sm:col-span-4"><UpiPaymentQr upiId={selectedUpiId} amount={parsed.upi} payeeName={selectedUpiAccount.name || selectedUpiAccount.bankName || BRAND_NAME} /></div>}
           </div>
         })}
       </div>
@@ -1649,7 +1650,7 @@ function CreateOrderAccountButton({ className, disabled, creating, onSelect, pay
   }
 
   const selectedUpiId = selectedUpiAccount ? getBankAccountUpiId(selectedUpiAccount) : ""
-  const selectedAccountName = selectedUpiAccount?.name || selectedUpiAccount?.ownerName || selectedUpiAccount?.handlerName || selectedUpiAccount?.bankName || "LN & Co."
+  const selectedAccountName = selectedUpiAccount?.name || selectedUpiAccount?.ownerName || selectedUpiAccount?.handlerName || selectedUpiAccount?.bankName || BRAND_NAME
 
   return <>
     <Popover open={accountPickerOpen} onOpenChange={(open) => {

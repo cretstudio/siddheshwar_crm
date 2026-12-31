@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 
 import { TablePagination } from "@/components/table-pagination"
+import { BRAND_NAME } from "@/lib/brand"
 import { BankAccountOptionLabel } from "@/components/bank-account-option-label"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -986,7 +987,7 @@ export default function BankAccountsPage() {
                   id="owner-name"
                   value={form.ownerName}
                   onChange={(event) => setForm((current) => ({ ...current, ownerName: event.target.value }))}
-                  placeholder="Laxminarayan Pearls"
+                  placeholder={BRAND_NAME}
                 />
               </div>
               <div className="space-y-2">

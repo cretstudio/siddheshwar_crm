@@ -35,6 +35,7 @@ import {
   needsActionCountForUrl,
 } from "@/lib/needs-action-counts"
 import { cn } from "@/lib/utils"
+import { BRAND_NAME } from "@/lib/brand"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname()
@@ -74,11 +75,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard" className="rounded-md" onClick={handleNavigationClick}>
                 <div className="flex aspect-square size-8 items-center justify-center overflow-hidden rounded-md bg-white">
-                  <Image src="/ln.png" alt="Laxminarayan Pearls & Co. logo" width={32} height={32} className="h-full w-full object-contain" priority />
+                  <Image src="/ln.png" alt={`${BRAND_NAME} logo`} width={32} height={32} className="h-full w-full object-contain" priority />
                 </div>
 
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold text-slate-950">Laxminarayan Pearls & Co.</span>
+                  <span className="truncate font-semibold text-slate-950">{BRAND_NAME}</span>
                   <span className="truncate text-xs font-medium text-slate-600">Enterprise</span>
                 </div>
               </Link>

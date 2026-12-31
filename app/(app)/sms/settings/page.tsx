@@ -10,6 +10,7 @@ import { useToast } from "@/components/ui/use-toast"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { AlertCircle, ArrowLeft, Loader2, RefreshCw, Save } from "lucide-react"
 import { apiFetch } from "@/lib/api-client"
+import { BRAND_SMS_SENDER_ID } from "@/lib/brand"
 
 export default function SmsSettingsPage() {
   const [isLoading, setIsLoading] = useState(true)
@@ -19,7 +20,7 @@ export default function SmsSettingsPage() {
   const [settings, setSettings] = useState({
     notifyLkUserId: "",
     notifyLkApiKey: "",
-    notifyLkSenderId: "LN & Co.",
+    notifyLkSenderId: BRAND_SMS_SENDER_ID,
     isActive: true
   })
   const [isSaving, setIsSaving] = useState(false)
@@ -95,14 +96,14 @@ export default function SmsSettingsPage() {
         setSettings({
           notifyLkUserId: settingsData.notifyLkUserId || "",
           notifyLkApiKey: settingsData.notifyLkApiKey || "",
-          notifyLkSenderId: settingsData.notifyLkSenderId || "LN & Co.",
+          notifyLkSenderId: settingsData.notifyLkSenderId || BRAND_SMS_SENDER_ID,
           isActive: settingsData.isActive !== false
         });
         
         setOriginalSettings({
           notifyLkUserId: settingsData.notifyLkUserId || "",
           notifyLkApiKey: settingsData.notifyLkApiKey || "",
-          notifyLkSenderId: settingsData.notifyLkSenderId || "LN & Co.",
+          notifyLkSenderId: settingsData.notifyLkSenderId || BRAND_SMS_SENDER_ID,
           isActive: settingsData.isActive !== false
         });
       }
@@ -178,7 +179,7 @@ export default function SmsSettingsPage() {
       
       setOriginalSettings(prev => ({
         ...prev,
-        notifyLkSenderId: data.data.notifyLkSenderId || "LN & Co.",
+        notifyLkSenderId: data.data.notifyLkSenderId || BRAND_SMS_SENDER_ID,
         isActive: settings.isActive,
         ...(apiKeyToSend && { notifyLkApiKey: "••••••••••" }),
         notifyLkUserId: settings.notifyLkUserId
@@ -363,7 +364,7 @@ export default function SmsSettingsPage() {
                   maxLength={11}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Max 11 characters. Leave empty to use your default sender ID.
+                  Max 11 characters. Defaults to {BRAND_SMS_SENDER_ID}; leave empty to use your provider's default.
                 </p>
               </div>
             </div>

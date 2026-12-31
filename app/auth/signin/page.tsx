@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useState } from "react"
+import Image from "next/image"
 import { useAuth } from "@/hooks/use-auth"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -9,7 +10,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Loader2, ShoppingCart, Eye, EyeOff } from "lucide-react"
+import { Loader2, Eye, EyeOff } from "lucide-react"
+import { BRAND_NAME } from "@/lib/brand"
 
 export default function SignIn() {
   const [email, setEmail] = useState("")
@@ -46,12 +48,11 @@ export default function SignIn() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
-          <div className="bg-gray-200  rounded-full">
-  <img src="https://i.ibb.co/WwYYrwp/depositphotos-71561433-stock-illustration-letter-n-logo-icon-design-removebg-preview.png" alt="Logo" className="h-20 w-20" />
-</div>
-
+            <div className="rounded-full bg-gray-200">
+              <Image src="/ln.png" alt={`${BRAND_NAME} logo`} width={80} height={80} className="h-20 w-20" priority />
+            </div>
           </div>
-          <CardTitle className="text-2xl font-bold">LN & Co. System</CardTitle>
+          <CardTitle className="text-2xl font-bold">{BRAND_NAME} System</CardTitle>
           <CardDescription>Sign in to your account</CardDescription>
         </CardHeader>
         <CardContent>

@@ -4,11 +4,12 @@ import { Outfit } from "next/font/google"
 import "./globals.css"
 import { Providers } from "@/components/providers"
 import { Toaster } from "@/components/ui/toaster"
+import { BRAND_NAME } from "@/lib/brand"
 
 const outfit = Outfit({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "LN & Co.",
+  title: BRAND_NAME,
   description: "Complete point of sale and inventory management solution",
   icons: {
     icon: "/favicon.ico",
